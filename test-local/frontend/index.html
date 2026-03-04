@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>K8s Frontend</title>
+  <style>
+    body { font-family: Arial; padding: 40px; }
+    button { padding: 10px 20px; }
+    pre { background: #eee; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Frontend</h1>
+  <button onclick="callApi()">Call Backend</button>
+  <pre id="result"></pre>
+
+  <script>
+    function callApi() {
+      fetch("/api")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("result").innerText =
+            JSON.stringify(data, null, 2);
+        })
+        .catch(err => {
+          document.getElementById("result").innerText = err;
+        });
+    }
+  </script>
+</body>
+</html>

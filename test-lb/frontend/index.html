@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LB Frontend</title>
+</head>
+
+<body>
+    <h1>Frontend / Backend 확인</h1>
+    <p id="frontend">frontend: loading...</p>
+    <p id="backend">backend: loading...</p>
+    <button id="reload">다시 조회</button>
+
+    <script>
+        async function load() {
+            try {
+                const f = await fetch('/frontend-info').then(r => r.json());
+                document.getElementById('frontend').textContent =
+                    `frontend hostname: ${f.frontendHostname}`;
+            } catch (e) {
+                document.getElementById('frontend').textContent = `frontend error: ${e.message}`;
+            }
+
+            try {
+                const b = await fetch('/api/info').then(r => r.json());
+                document.getElementById('backend').textContent =
+                    `backend id: ${b.backend_id || b.backendId}, hostname: ${b.hostname}`;
+            } catch (e) {
+                document.getElementById('backend').textContent = `backend error: ${e.message}`;
+            }
+        }
+
+        document.getElementById('reload').addEventListener('click', load);
+        load();
+    </script>
+</body>
+
+</html>
